@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complex Numbers Math Test &amp; Practice — Trishakti Defence Academy</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #2563eb;
+      --surface: #eff6ff;
+      --border: #bfdbfe;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+      background-color: #f0f6ff;
+      color: #0f172a;
+      margin: 0;
+    }
+    math {
+      font-size: 1.08em;
+    }
+    math[display="block"] {
+      margin: 8px 0;
+      overflow-x: auto;
+    }
+    .lang-en-only .q-hi-text { display: none; }
+    .lang-hi-only .q-en-text { display: none; }
+
+    .opt-card {
+      transition: all 0.16s ease;
+    }
+    .opt-card:hover:not(:disabled) {
+      border-color: #2563eb;
+      background-color: #eff6ff;
+    }
+    .opt-selected {
+      border-color: #1d4ed8 !important;
+      background-color: #dbeafe !important;
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.25);
+    }
+    .opt-correct {
+      border-color: #15803d !important;
+      background-color: #dcfce7 !important;
+      box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.25);
+    }
+    .opt-wrong {
+      border-color: #b91c1c !important;
+      background-color: #fee2e2 !important;
+      box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.22);
+    }
+
+    /* Dedicated Print / Save as PDF Answer Sheet Layout */
+    #print-sheet {
+      display: none;
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-size: 10.5pt !important;
+      }
+      #app-shell, #submit-modal, #toast-box {
+        display: none !important;
+      }
+      #print-sheet {
+        display: block !important;
+      }
+      .print-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        border: 1px solid #bfdbfe;
+        border-left: 4px solid #1e3a8a;
+        border-radius: 6px;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+      }
+      .print-advice {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        background: #eff6ff !important;
+        border: 2px solid #1e3a8a !important;
+        border-radius: 8px;
+        padding: 12px 16px;
+        margin-top: 16px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .print-banner {
+        background: #1e3a8a !important;
+        color: #ffffff !important;
+        padding: 14px 18px;
+        border-radius: 8px;
+        margin-bottom: 14px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      table.print-ak {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 10px 0 16px 0;
+      }
+      table.print-ak th, table.print-ak td {
+        border: 1px solid #bfdbfe;
+        padding: 5px 8px;
+        text-align: center;
+        font-size: 10pt;
+      }
+      table.print-ak th {
+        background: #1e3a8a !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <div id="app-shell" class="min-h-screen flex flex-col">
+    <!-- Top Header -->
+    <header class="bg-blue-900 text-white shadow-md sticky top-0 z-30">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-lg bg-white/15 border border-white/25 flex items-center justify-center font-extrabold text-lg shrink-0">
+            TDA
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-bold leading-tight truncate">
+              Trishakti Defence Academy — Complex Numbers
+            </h1>
+            <p class="text-xs text-blue-200 truncate">
+              सम्मि‍श्र संख्याएँ &bull; Airforce X / Navy / ICG Math CBT
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Language Switcher -->
+          <div class="hidden sm:flex bg-blue-950/60 rounded-lg p-0.5 border border-blue-700/60 text-xs font-semibold">
+            <button type="button" id="lang-both" class="lang-btn px-2.5 py-1 rounded-md bg-white text-blue-900">EN+HI</button>
+            <button type="button" id="lang-en" class="lang-btn px-2.5 py-1 rounded-md text-blue-100 hover:text-white">EN</button>
+            <button type="button" id="lang-hi" class="lang-btn px-2.5 py-1 rounded-md text-blue-100 hover:text-white">HI</button>
+          </div>
+          <!-- Live Timer Badge (visible during test/practice) -->
+          <div id="header-timer-wrap" class="hidden items-center gap-1.5 bg-white text-blue-900 px-3 py-1.5 rounded-lg font-mono font-bold text-sm shadow-sm">
+            <span id="timer-icon" aria-hidden="true">&#9201;</span>
+            <span id="header-timer">28:00</span>
+          </div>
+          <button type="button" id="home-btn" class="hidden text-xs font-semibold bg-blue-800 hover:bg-blue-700 border border-blue-600 px-2.5 py-1.5 rounded-lg">
+            Home
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-5 py-5">
+
+      <!-- SCREEN 1: LANDING / MODE SELECTION -->
+      <section id="screen-start" class="max-w-3xl mx-auto">
+        <div class="bg-white rounded-2xl shadow-sm border border-blue-200 overflow-hidden">
+          <div class="bg-gradient-to-r from-blue-900 via-blue-800 to-blue-700 text-white p-6 sm:p-8">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full mb-3">
+              Mathematics Online Test &amp; Practice Portal
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+              Complex Numbers (सम्मिश्र संख्याएँ)
+            </h2>
+            <p class="text-blue-100 mt-2 text-sm sm:text-base">
+              Combined 21-Question Test &amp; Practice Module with Detailed Step-by-Step Explanations and Downloadable PDF Answer Sheet.
+            </p>
+          </div>
+
+          <div class="p-6 sm:p-8 space-y-6">
+            <!-- Key Metrics -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="bg-blue-50 border border-blue-100 rounded-xl p-3.5 text-center">
+                <div class="text-xl font-extrabold text-blue-900">21</div>
+                <div class="text-xs font-semibold text-slate-600 mt-0.5">Questions (प्रश्न)</div>
+              </div>
+              <div class="bg-blue-50 border border-blue-100 rounded-xl p-3.5 text-center">
+                <div class="text-xl font-extrabold text-blue-900">28:00</div>
+                <div class="text-xs font-semibold text-slate-600 mt-0.5">Total Time (कुल समय)</div>
+              </div>
+              <div class="bg-blue-50 border border-blue-100 rounded-xl p-3.5 text-center">
+                <div class="text-xl font-extrabold text-blue-900">1m 20s</div>
+                <div class="text-xs font-semibold text-slate-600 mt-0.5">Per Question</div>
+              </div>
+              <div class="bg-blue-50 border border-blue-100 rounded-xl p-3.5 text-center">
+                <div class="text-xl font-extrabold text-blue-900">PDF</div>
+                <div class="text-xs font-semibold text-slate-600 mt-0.5">Answer Sheet</div>
+              </div>
+            </div>
+
+            <!-- Student Name Input -->
+            <div>
+              <label for="student-name" class="block text-sm font-bold text-slate-700 mb-1.5">
+                Student Name / विद्यार्थी का नाम <span class="text-slate-400 font-normal">(Answer Sheet PDF पर प्रिंट होगा)</span>
+              </label>
+              <input
+                type="text"
+                id="student-name"
+                placeholder="Enter your name (अपना नाम लिखें)..."
+                class="w-full rounded-xl border border-blue-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 bg-slate-50 focus:bg-white"
+              />
+            </div>
+
+            <!-- Mode Selection Cards -->
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="border-2 border-blue-200 hover:border-blue-600 rounded-2xl p-5 bg-white flex flex-col justify-between transition">
+                <div>
+                  <div class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-800 bg-blue-100 px-2.5 py-1 rounded-full mb-3">
+                    CBT EXAM MODE
+                  </div>
+                  <h3 class="text-lg font-extrabold text-blue-950">Timed Test Mode (टेस्ट मोड)</h3>
+                  <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                    28 मिनट का लाइव टाइमर (1 मिनट 20 सेकंड प्रति प्रश्न)। परीक्षा जैसा अनुभव, मार्क फॉर रिव्यू, और अंत में पूरा रिजल्ट व PDF उत्तर पुस्तिका।
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  id="start-exam-btn"
+                  class="mt-5 w-full bg-blue-800 hover:bg-blue-900 text-white font-bold py-3 px-4 rounded-xl shadow-sm transition"
+                >
+                  Start Timed Test (28:00) &rarr;
+                </button>
+              </div>
+
+              <div class="border-2 border-emerald-200 hover:border-emerald-600 rounded-2xl p-5 bg-white flex flex-col justify-between transition">
+                <div>
+                  <div class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-full mb-3">
+                    PRACTICE MODE
+                  </div>
+                  <h3 class="text-lg font-extrabold text-slate-900">Practice Mode (प्रैक्टिस मोड)</h3>
+                  <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                    बिना टाइम प्रेशर के अभ्यास करें। हर सवाल का तुरंत सही उत्तर और Step-by-Step विस्तृत व्याख्या देखें, साथ में 1:20 पेस टाइमर।
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  id="start-practice-btn"
+                  class="mt-5 w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 px-4 rounded-xl shadow-sm transition"
+                >
+                  Start Practice Mode &rarr;
+                </button>
+              </div>
+            </div>
+
+            <!-- Instructions Note -->
+            <div class="bg-blue-50 border-l-4 border-blue-700 rounded-r-xl p-4 text-xs sm:text-sm text-slate-700 space-y-1">
+              <div class="font-bold text-blue-900">Instructions / निर्देश:</div>
+              <p>&bull; Each question carries <strong>1 mark</strong> (no negative marking). Every question is given <strong>1 minute 20 seconds</strong> (Total: 28 minutes for 21 questions).</p>
+              <p>&bull; At the end of the test, you can review every detailed explanation and click <strong>Download Answer Sheet PDF</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: ACTIVE TEST / PRACTICE INTERFACE -->
+      <section id="screen-quiz" class="hidden">
+        <!-- Mobile Sub-Bar -->
+        <div class="flex items-center justify-between gap-2 mb-3 bg-white border border-blue-200 rounded-xl px-3.5 py-2.5 shadow-sm">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="mode-pill" class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-100 text-blue-900">
+              Exam Mode
+            </span>
+            <span id="q-progress-text" class="text-sm font-bold text-slate-800">
+              Question 1 of 21
+            </span>
+            <span id="practice-pace-badge" class="hidden text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
+              Pace: 00:00 / 01:20
+            </span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="toggle-palette-btn"
+              class="lg:hidden text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200 px-3 py-1.5 rounded-lg"
+            >
+              Palette (21)
+            </button>
+            <button
+              type="button"
+              id="submit-top-btn"
+              class="text-xs sm:text-sm font-bold bg-blue-800 hover:bg-blue-900 text-white px-3.5 py-1.5 rounded-lg"
+            >
+              Finish &amp; Submit
+            </button>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-4 items-start">
+          <!-- Question Area -->
+          <div class="lg:col-span-8 bg-white rounded-2xl border border-blue-200 shadow-sm p-4 sm:p-6">
+            <div class="flex items-start gap-3 mb-4">
+              <span id="q-badge" class="bg-blue-900 text-white font-bold text-sm px-3 py-1 rounded-lg shrink-0">
+                Q.1
+              </span>
+              <div class="space-y-1.5 flex-1 min-w-0">
+                <div id="q-en-box" class="q-en-text text-base sm:text-lg font-semibold text-slate-900 leading-relaxed"></div>
+                <div id="q-hi-box" class="q-hi-text text-sm sm:text-base font-medium text-blue-900 leading-relaxed"></div>
+              </div>
+            </div>
+
+            <!-- Options Grid -->
+            <div id="options-container" class="grid sm:grid-cols-2 gap-3 mt-5"></div>
+
+            <!-- Practice Mode Instant Explanation Box -->
+            <div id="practice-exp-box" class="hidden mt-5 rounded-xl border-2 border-blue-200 bg-blue-50/70 p-4">
+              <div id="practice-verdict" class="text-sm font-extrabold mb-2"></div>
+              <div class="text-xs font-bold uppercase tracking-wide text-blue-900 mb-1.5">
+                Detailed Step-by-Step Explanation (विस्तृत व्याख्या):
+              </div>
+              <div id="practice-exp-steps" class="text-sm text-slate-800 space-y-1.5 leading-relaxed"></div>
+            </div>
+
+            <!-- Action Bar -->
+            <div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2">
+                <button type="button" id="prev-btn" class="px-3.5 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 disabled:opacity-40">
+                  &larr; Prev
+                </button>
+                <button type="button" id="clear-btn" class="px-3 py-2 rounded-xl border border-slate-300 text-slate-600 font-semibold text-sm hover:bg-slate-50">
+                  Clear
+                </button>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" id="review-btn" class="px-3.5 py-2 rounded-xl border border-purple-300 bg-purple-50 text-purple-800 font-semibold text-sm hover:bg-purple-100">
+                  Mark for Review
+                </button>
+                <button type="button" id="show-sol-btn" class="hidden px-3.5 py-2 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-800 font-semibold text-sm hover:bg-emerald-100">
+                  Show Solution
+                </button>
+                <button type="button" id="next-btn" class="px-4 py-2 rounded-xl bg-blue-800 hover:bg-blue-900 text-white font-bold text-sm">
+                  Save &amp; Next &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Question Palette Sidebar -->
+          <aside id="palette-panel" class="hidden lg:block lg:col-span-4 bg-white rounded-2xl border border-blue-200 shadow-sm p-4">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-bold text-sm text-blue-950">Question Palette (प्रश्न पैलेट)</h3>
+              <button type="button" id="close-palette-btn" class="lg:hidden text-xs font-bold text-slate-500 hover:text-slate-800">Close &times;</button>
+            </div>
+            <div id="palette-grid" class="grid grid-cols-5 sm:grid-cols-7 lg:grid-cols-5 gap-2 mb-4"></div>
+
+            <div class="grid grid-cols-2 gap-2 text-xs text-slate-600 pt-3 border-t border-slate-100">
+              <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-emerald-600 inline-block"></span> Answered (<span id="cnt-ans">0</span>)</div>
+              <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-purple-600 inline-block"></span> Review (<span id="cnt-rev">0</span>)</div>
+              <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-amber-400 inline-block"></span> Skipped (<span id="cnt-skip">0</span>)</div>
+              <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-slate-200 inline-block"></span> Not Visited (<span id="cnt-unvis">21</span>)</div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: RESULT & DETAILED ANSWER SHEET -->
+      <section id="screen-result" class="hidden space-y-5">
+        <!-- Score Card -->
+        <div class="bg-white rounded-2xl border border-blue-200 shadow-sm overflow-hidden">
+          <div class="bg-gradient-to-r from-blue-900 to-blue-700 text-white p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-blue-200">Test Completed &bull; परिणाम एवं उत्तर पुस्तिका</div>
+              <h2 id="res-title" class="text-2xl font-extrabold mt-1">Complex Numbers — Score Report</h2>
+              <p id="res-meta" class="text-sm text-blue-100 mt-1"></p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button
+                type="button"
+                id="print-pdf-btn"
+                class="bg-white text-blue-900 hover:bg-blue-50 font-extrabold text-sm px-4 py-2.5 rounded-xl shadow-sm transition"
+              >
+                &#128424; Download Answer Sheet PDF
+              </button>
+              <button
+                type="button"
+                id="download-html-btn"
+                class="bg-blue-950/60 hover:bg-blue-950 text-white border border-blue-400/50 font-bold text-sm px-3.5 py-2.5 rounded-xl transition"
+              >
+                Save Offline Sheet
+              </button>
+            </div>
+          </div>
+
+          <div class="p-5 sm:p-6">
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+              <div class="bg-blue-50 border border-blue-200 rounded-xl p-3.5 text-center">
+                <div id="stat-score" class="text-2xl font-extrabold text-blue-900">0 / 21</div>
+                <div class="text-xs font-semibold text-slate-600">Score (अंक)</div>
+              </div>
+              <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 text-center">
+                <div id="stat-correct" class="text-2xl font-extrabold text-emerald-700">0</div>
+                <div class="text-xs font-semibold text-slate-600">Correct (सही)</div>
+              </div>
+              <div class="bg-red-50 border border-red-200 rounded-xl p-3.5 text-center">
+                <div id="stat-wrong" class="text-2xl font-extrabold text-red-700">0</div>
+                <div class="text-xs font-semibold text-slate-600">Wrong (गलत)</div>
+              </div>
+              <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-center">
+                <div id="stat-unattempted" class="text-2xl font-extrabold text-amber-700">0</div>
+                <div class="text-xs font-semibold text-slate-600">Unsolved (छूटे)</div>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center col-span-2 sm:col-span-1">
+                <div id="stat-accuracy" class="text-2xl font-extrabold text-slate-900">0%</div>
+                <div class="text-xs font-semibold text-slate-600">Accuracy (सटीकता)</div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-5 flex flex-wrap gap-2.5">
+              <button type="button" id="practice-wrong-btn" class="hidden px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm">
+                Practice Wrong &amp; Unsolved Questions
+              </button>
+              <button type="button" id="retake-exam-btn" class="px-4 py-2 rounded-xl bg-blue-800 hover:bg-blue-900 text-white font-bold text-sm">
+                Retake Timed Test
+              </button>
+              <button type="button" id="switch-practice-btn" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm">
+                Full Practice Mode
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Advice Box (Explicitly Requested) -->
+        <div class="bg-blue-50 border-2 border-blue-800 border-l-8 rounded-2xl p-5 shadow-sm">
+          <div class="text-base font-extrabold text-blue-950 mb-1.5">
+            &#128221; विद्यार्थियों के लिए महत्वपूर्ण सलाह (Important Advice for Students)
+          </div>
+          <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
+            <strong>हिंदी:</strong> जो प्रश्न आपसे इस टेस्ट में हल नहीं हुए या गलत हो गए, उन्हें अपनी <strong>कॉपी (Notebook)</strong> में ज़रूर लिख लें और नीचे दिए गए विस्तृत समाधान (Detailed Explanation) को समझकर उनका बार-बार अभ्यास करें!
+          </p>
+          <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">
+            <strong>English:</strong> Make sure to write down all unsolved or incorrect questions in your notebook along with their step-by-step solutions and revise them regularly.
+          </p>
+        </div>
+
+        <!-- Filter Bar + Detailed Answer Sheet -->
+        <div class="bg-white rounded-2xl border border-blue-200 shadow-sm p-4 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
+            <h3 class="text-lg font-extrabold text-blue-950">
+              Detailed Answer Sheet &amp; Explanations (विस्तृत उत्तर पुस्तिका)
+            </h3>
+            <div class="flex flex-wrap gap-1.5 text-xs font-bold">
+              <button type="button" data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg bg-blue-900 text-white">All</button>
+              <button type="button" data-filter="correct" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Correct</button>
+              <button type="button" data-filter="wrong" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Wrong</button>
+              <button type="button" data-filter="unattempted" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Unsolved</button>
+            </div>
+          </div>
+
+          <div id="review-list" class="mt-4 space-y-4"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-blue-100 py-3 px-4 text-center text-xs text-slate-500">
+      Trishakti Defence Academy, Bhim (Rajasthan) &bull; Complex Numbers Mathematics CBT &amp; Practice Portal
+    </footer>
+  </div>
+
+  <!-- Custom Submit Confirmation Modal (No browser confirm()) -->
+  <div id="submit-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-blue-200">
+      <h3 class="text-lg font-extrabold text-blue-950">Submit Test? (टेस्ट सबमिट करें?)</h3>
+      <p id="modal-summary" class="text-sm text-slate-600 mt-2 leading-relaxed"></p>
+      <div class="mt-5 flex justify-end gap-2.5">
+        <button type="button" id="modal-cancel-btn" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50">
+          Continue Test
+        </button>
+        <button type="button" id="modal-confirm-btn" class="px-4 py-2 rounded-xl bg-blue-800 hover:bg-blue-900 text-white font-bold text-sm">
+          Yes, Submit &amp; View Answer Sheet
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-box" class="hidden fixed bottom-5 right-5 z-50 bg-blue-950 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-lg"></div>
+
+  <!-- Dedicated Printable Answer Sheet (Rendered cleanly on window.print() -> Save as PDF) -->
+  <div id="print-sheet"></div>
+
+  <script>
+    const ALL_QUESTIONS = [{"num": 1, "en": "Conjugate of <math><mn>1</mn><mo>+</mo><mi>i</mi></math> is:", "hi": "<math><mn>1</mn><mo>+</mo><mi>i</mi></math> का संयुग्मी है:", "opts": ["<math><mi>i</mi></math>", "<math><mn>1</mn></math>", "<math><mn>1</mn><mo>-</mo><mi>i</mi></math>", "<math><mn>1</mn><mo>+</mo><mi>i</mi></math>"], "ans": "c", "ans_text": "<math><mn>1</mn><mo>-</mo><mi>i</mi></math>", "sol_steps": ["<strong>Concept (सूत्र):</strong> किसी सम्मिश्र संख्या <math><mi>z</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>i</mi><mi>b</mi></math> का संयुग्मी (conjugate) <math><mover><mi>z</mi><mo>&#x00AF;</mo></mover><mo>=</mo><mi>a</mi><mo>-</mo><mi>i</mi><mi>b</mi></math> होता है। इसमें केवल काल्पनिक भाग (<math><mi>i</mi></math>) का चिह्न बदलते हैं।", "<strong>Step 1:</strong> दिया गया है, <math><mi>z</mi><mo>=</mo><mn>1</mn><mo>+</mo><mi>i</mi></math>.", "<strong>Step 2:</strong> <math><mi>i</mi></math> को <math><mo>-</mo><mi>i</mi></math> से बदलने पर: <math><mover><mi>z</mi><mo>&#x00AF;</mo></mover><mo>=</mo><mn>1</mn><mo>-</mo><mi>i</mi></math>."]}, {"num": 2, "en": "The complex number <math><mfrac><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mi>i</mi></mrow><mrow><mn>1</mn><mo>-</mo><mi>i</mi></mrow></mfrac></math> lies in which quadrant of the complex plane?", "hi": "सम्मिश्र संख्या <math><mfrac><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mi>i</mi></mrow><mrow><mn>1</mn><mo>-</mo><mi>i</mi></mrow></mfrac></math> सम्मिश्र तल पर निम्न में से किस चतुर्थांश में स्थित है?", "opts": ["First (प्रथम)", "Second (द्वितीय)", "Third (तृतीय)", "Fourth (चतुर्थ)"], "ans": "b", "ans_text": "Second (द्वितीय)", "sol_steps": ["<strong>Step 1 (परिमेयकरण / Rationalize):</strong> हर <math><mn>1</mn><mo>-</mo><mi>i</mi></math> के संयुग्मी <math><mn>1</mn><mo>+</mo><mi>i</mi></math> से अंश व हर में गुणा करें:", "<math display=\"block\"><mi>z</mi><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mi>i</mi></mrow><mrow><mn>1</mn><mo>-</mo><mi>i</mi></mrow></mfrac><mo>&#x00D7;</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mi>i</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>i</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mi>i</mi><mo>+</mo><mn>2</mn><mi>i</mi><mo>+</mo><mn>2</mn><msup><mrow><mi>i</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><msup><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msup><mo>-</mo><msup><mrow><mi>i</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></math>", "<strong>Step 2:</strong> चूँकि <math><msup><mrow><mi>i</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mo>-</mo><mn>1</mn></math>, इसलिए <math><mi>z</mi><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mn>3</mn><mi>i</mi><mo>-</mo><mn>2</mn></mrow><mrow><mn>1</mn><mo>+</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>-</mo><mn>1</mn><mo>+</mo><mn>3</mn><mi>i</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mo>-</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>i</mi></math>.", "<strong>Step 3 (चतुर्थांश की जाँच):</strong> यहाँ वास्तविक भाग <math><mi>x</mi><mo>=</mo><mo>-</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&lt;</mo><mn>0</mn></math> और काल्पनिक भाग <math><mi>y</mi><mo>=</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&gt;</mo><mn>0</mn></math> है। चिह्न <math><mo>(</mo><mo>-</mo><mo>,</mo><mo>+</mo><mo>)</mo></math> द्वितीय चतुर्थांश (Second Quadrant) में होता है।"]}, {"num": 3, "en": "<math><mfrac><mrow><mn>3</mn><mo>+</mo><mn>2</mn><mi>i</mi><mi>sin</mi><mi>&#x03B8;</mi></mrow><mrow><mn>1</mn><mo>-</mo><mn>2</mn><mi>i</mi><mi>sin</mi><mi>&#x03B8;</mi></mrow></mfrac></math> will be purely imaginary, if <math><mi>&#x03B8;</mi><mo>=</mo></math>", "hi": "<math><mfrac><mrow><mn>3</mn><mo>+</mo><mn>2</mn><mi>i</mi><mi>sin</mi><mi>&#x03B8;</mi></mrow><mrow><mn>1</mn><mo>-</mo><mn>2</mn><mi>i</mi><mi>sin</mi><mi>&#x03B8;</mi></mrow></mfrac></math> पूर्णतः अधिकल्पित होगा, यदि <math><mi>&#x03B8;</mi><mo>=</mo></math>", "opts": ["<math><mn>2</mn><mi>n</mi><mi>&#x03C0;</mi><mo>&#x00B1;</mo><mfrac><mrow><mi>&#x03C0;</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math>", "<math><mi>n</mi><mi>&#x03C0;</mi><mo>+</mo><mfrac><mrow><mi>&#x03C0;</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math>", "<math><mi>n</mi><mi>&#x03C0;</mi><mo>&#x00B1;</mo><mfrac><mrow><mi>&#x03C0;</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math>", "None of these (इनमें से कोई नहीं)"], "ans": "c", "ans_text": "<math><mi>n</mi><mi>&#x03C0;</mi><mo>&#x00B1;</mo><mfrac><mrow><mi>&#x03C0;</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math>", "sol_steps": ["<strong>Step 1 (परिमेयकरण):</strong> अंश व हर में <math><mn>1</mn><mo>+</mo><mn>2</mn><mi>i</mi><mi>sin</mi><mi>&#x03B8;</mi></math> से गुणा करें:", "<math display=\"block\"><mi>z</mi><mo>=</mo><mfrac><mrow><mo>(</mo><mn>3</mn><mo>+</mo><mn>2</mn><mi>i</mi><mi>sin</mi><mi>&#x03B8;</mi><mo>)</mo><mo>(</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>i</mi><mi>sin</mi><mi>&#x03B8;</mi><mo>)</mo></mrow><mrow><mn>1</mn><mo>+</mo><mn>4</mn><msup><mrow><mi>sin</mi></mrow><mrow><mn>2</mn></mrow></msup><mi>&#x03B8;</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>(</mo><mn>3</mn><mo>-</mo><mn>4</mn><msup><mrow><mi>sin</mi></mrow><mrow><mn>2</mn></mrow></msup><mi>&#x03B8;</mi><mo>)</mo><mo>+</mo><mi>i</mi><mo>(</mo><mn>8</mn><mi>sin</mi><mi>&#x03B8;</mi><mo>)</mo></mrow><mrow><mn>1</mn><mo>+</mo><mn>4</mn><msup><mrow><mi>sin</mi></mrow><mrow><mn>2</mn></mrow></msup><mi>&#x03B8;</mi></mrow></mfrac></math>", "<strong>Step 2 (शर्त):</strong> पूर्णतः अधिकल्पित (Purely Imaginary) होने के लिए वास्तविक भाग शून्य होना चाहिए, अर्थात <math><mi>Re</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mn>0</mn></math>.", "<strong>Step 3:</strong> <math><mn>3</mn><mo>-</mo><mn>4</mn><msup><mrow><mi>sin</mi></mrow><mrow><mn>2</mn></mrow></msup><mi>&#x03B8;</mi><mo>=</mo><mn>0</mn><mo>&#x21D2;</mo><msup><mrow><mi>sin</mi></mrow><mrow><mn>2</mn></mrow></msup><mi>&#x03B8;</mi><mo>=</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>=</mo><msup><mrow><mi>sin</mi></mrow><mrow><mn>2</mn></mrow></msup><mfrac><mrow><mi>&#x03C0;</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math>. इसलिए व्यापक हल (General Solution): <math><mi>&#x03B8;</mi><mo>=</mo><mi>n</mi><mi>&#x03C0;</mi><mo>&#x00B1;</mo><mfrac><mrow><mi>&#x03C0;</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math>."]}, {"num": 4, "en": "If <math><mi>z</mi><mo>=</mo><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>+</mo><mi>i</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>, then the value of <math><msup><mrow><mi>z</mi></mrow><mrow><mn>69</mn></mrow></msup></math> is:", "hi": "यदि <math><mi>z</mi><mo>=</mo><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>+</mo><mi>i</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>, तो <math><msup><mrow><mi>z</mi></mrow><mrow><mn>69</mn></mrow></msup></math> का मान होगा:", "opts": ["<math><mo>-</mo><mi>i</mi></math>", "<math><mi>i</mi></math>", "<math><mn>1</mn></math>", "<math><mo>-</mo><mn>1</mn></math>"], "ans": "a", "ans_text": "<math><mo>-</mo><mi>i</mi></math>", "sol_steps": ["<strong>Step 1 (ध्रुवीय रूप / Speed Trick):</strong> <math><mi>z</mi><mo>=</mo><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>i</mi><mo>=</mo><mi>cos</mi><mfrac><mrow><mi>&#x03C0;</mi></mrow><mrow><mn>6</mn></mrow></mfrac><mo>+</mo><mi>i</mi><mi>sin</mi><mfrac><mrow><mi>&#x03C0;</mi></mrow><mrow><mn>6</mn></mrow></mfrac></math>.", "<strong>Step 2:</strong> डी-मॉयवर प्रमेय (De Moivre's Theorem) से घन लेने पर: <math><msup><mrow><mi>z</mi></mrow><mrow><mn>3</mn></mrow></msup><mo>=</mo><mi>cos</mi><mfrac><mrow><mi>&#x03C0;</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mi>i</mi><mi>sin</mi><mfrac><mrow><mi>&#x03C0;</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mi>i</mi></math>.", "<strong>Step 3:</strong> अतः <math><msup><mrow><mi>z</mi></mrow><mrow><mn>69</mn></mrow></msup><mo>=</mo><msup><mrow><mo>(</mo><msup><mrow><mi>z</mi></mrow><mrow><mn>3</mn></mrow></msup><mo>)</mo></mrow><mrow><mn>23</mn></mrow></msup><mo>=</mo><msup><mrow><mi>i</mi></mrow><mrow><mn>23</mn></mrow></msup><mo>=</mo><msup><mrow><mi>i</mi></mrow><mrow><mn>4</mn><mo>&#x00D7;</mo><mn>5</mn><mo>+</mo><mn>3</mn></mrow></msup><mo>=</mo><msup><mrow><mi>i</mi></mrow><mrow><mn>3</mn></mrow></msup><mo>=</mo><mo>-</mo><mi>i</mi></math>."]}, {"num": 5, "en": "The imaginary part of <math><mfrac><mrow><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn><mo>-</mo><mi>i</mi></mrow></mfrac></math> is:", "hi": "<math><mfrac><mrow><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn><mo>-</mo><mi>i</mi></mrow></mfrac></math> का काल्पनिक भाग है:", "opts": ["<math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math>", "<math><mfrac><mrow><mn>3</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math>", "<math><mfrac><mrow><mn>4</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math>", "None of these (इनमें से कोई नहीं)"], "ans": "c", "ans_text": "<math><mfrac><mrow><mn>4</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math>", "sol_steps": ["<strong>Step 1:</strong> हम जानते हैं कि <math><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>1</mn><mo>+</mo><msup><mrow><mi>i</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn><mi>i</mi><mo>=</mo><mn>2</mn><mi>i</mi></math>.", "<strong>Step 2 (परिमेयकरण):</strong> <math><mi>z</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>i</mi></mrow><mrow><mn>2</mn><mo>-</mo><mi>i</mi></mrow></mfrac><mo>&#x00D7;</mo><mfrac><mrow><mn>2</mn><mo>+</mo><mi>i</mi></mrow><mrow><mn>2</mn><mo>+</mo><mi>i</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>4</mn><mi>i</mi><mo>+</mo><mn>2</mn><msup><mrow><mi>i</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>4</mn><mo>-</mo><msup><mrow><mi>i</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>-</mo><mn>2</mn><mo>+</mo><mn>4</mn><mi>i</mi></mrow><mrow><mn>5</mn></mrow></mfrac><mo>=</mo><mo>-</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>5</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>5</mn></mrow></mfrac><mi>i</mi></math>.", "<strong>Step 3:</strong> अतः काल्पनिक भाग (Imaginary Part) <math><mi>Im</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math>."]}, {"num": 6, "en": "<math><msqrt><mrow><mo>-</mo><mn>8</mn><mo>-</mo><mn>6</mn><mi>i</mi></mrow></msqrt><mo>=</mo></math>", "hi": "<math><msqrt><mrow><mo>-</mo><mn>8</mn><mo>-</mo><mn>6</mn><mi>i</mi></mrow></msqrt></math> का मान है:", "opts": ["<math><mn>1</mn><mo>&#x00B1;</mo><mn>3</mn><mi>i</mi></math>", "<math><mo>&#x00B1;</mo><mo>(</mo><mn>1</mn><mo>-</mo><mn>3</mn><mi>i</mi><mo>)</mo></math>", "<math><mo>&#x00B1;</mo><mo>(</mo><mn>1</mn><mo>+</mo><mn>3</mn><mi>i</mi><mo>)</mo></math>", "<math><mo>&#x00B1;</mo><mo>(</mo><mn>3</mn><mo>-</mo><mi>i</mi><mo>)</mo></math>"], "ans": "b", "ans_text": "<math><mo>&#x00B1;</mo><mo>(</mo><mn>1</mn><mo>-</mo><mn>3</mn><mi>i</mi><mo>)</mo></math>", "sol_steps": ["<strong>Step 1 (मापांक):</strong> यहाँ <math><mi>x</mi><mo>=</mo><mo>-</mo><mn>8</mn></math> तथा <math><mi>y</mi><mo>=</mo><mo>-</mo><mn>6</mn><mo>&lt;</mo><mn>0</mn></math> है। मापांक <math><mo>|</mo><mi>z</mi><mo>|</mo><mo>=</mo><msqrt><mrow><msup><mrow><mo>(</mo><mo>-</mo><mn>8</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mrow><mo>(</mo><mo>-</mo><mn>6</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></msqrt><mo>=</mo><msqrt><mrow><mn>64</mn><mo>+</mo><mn>36</mn></mrow></msqrt><mo>=</mo><mn>10</mn></math>.", "<strong>Step 2 (वर्गमूल सूत्र):</strong> चूँकि <math><mi>y</mi><mo>&lt;</mo><mn>0</mn></math>, इसलिए सूत्र है:", "<math display=\"block\"><mo>&#x00B1;</mo><mo>[</mo><msqrt><mrow><mfrac><mrow><mo>|</mo><mi>z</mi><mo>|</mo><mo>+</mo><mi>x</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msqrt><mo>-</mo><mi>i</mi><msqrt><mrow><mfrac><mrow><mo>|</mo><mi>z</mi><mo>|</mo><mo>-</mo><mi>x</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msqrt><mo>]</mo><mo>=</mo><mo>&#x00B1;</mo><mo>[</mo><msqrt><mrow><mfrac><mrow><mn>10</mn><mo>-</mo><mn>8</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msqrt><mo>-</mo><mi>i</mi><msqrt><mrow><mfrac><mrow><mn>10</mn><mo>+</mo><mn>8</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msqrt><mo>]</mo><mo>=</mo><mo>&#x00B1;</mo><mo>(</mo><mn>1</mn><mo>-</mo><mn>3</mn><mi>i</mi><mo>)</mo></math>"]}, {"num": 7, "en": "If <math><mfrac><mrow><mi>c</mi><mo>+</mo><mi>i</mi></mrow><mrow><mi>c</mi><mo>-</mo><mi>i</mi></mrow></mfrac><mo>=</mo><mi>a</mi><mo>+</mo><mi>i</mi><mi>b</mi></math>, where <math><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi></math> are real, then <math><msup><mrow><mi>a</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mrow><mi>b</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo></math>", "hi": "यदि <math><mfrac><mrow><mi>c</mi><mo>+</mo><mi>i</mi></mrow><mrow><mi>c</mi><mo>-</mo><mi>i</mi></mrow></mfrac><mo>=</mo><mi>a</mi><mo>+</mo><mi>i</mi><mi>b</mi></math>, जहाँ <math><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi></math> वास्तविक हैं, तो <math><msup><mrow><mi>a</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mrow><mi>b</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo></math>", "opts": ["<math><mn>1</mn></math>", "<math><mo>-</mo><mn>1</mn></math>", "<math><msup><mrow><mi>c</mi></mrow><mrow><mn>2</mn></mrow></msup></math>", "<math><mo>-</mo><msup><mrow><mi>c</mi></mrow><mrow><mn>2</mn></mrow></msup></math>"], "ans": "a", "ans_text": "<math><mn>1</mn></math>", "sol_steps": ["<strong>Step 1 (संयुग्मी विधि / Conjugate Method):</strong> दिया गया है: <math><mfrac><mrow><mi>c</mi><mo>+</mo><mi>i</mi></mrow><mrow><mi>c</mi><mo>-</mo><mi>i</mi></mrow></mfrac><mo>=</mo><mi>a</mi><mo>+</mo><mi>i</mi><mi>b</mi></math> ... (समीकरण 1)", "<strong>Step 2:</strong> दोनों पक्षों का संयुग्मी (conjugate) लेने पर: <math><mfrac><mrow><mi>c</mi><mo>-</mo><mi>i</mi></mrow><mrow><mi>c</mi><mo>+</mo><mi>i</mi></mrow></mfrac><mo>=</mo><mi>a</mi><mo>-</mo><mi>i</mi><mi>b</mi></math> ... (समीकरण 2)", "<strong>Step 3:</strong> समीकरण (1) व (2) का गुणा करने पर: <math><mfrac><mrow><mi>c</mi><mo>+</mo><mi>i</mi></mrow><mrow><mi>c</mi><mo>-</mo><mi>i</mi></mrow></mfrac><mo>&#x00D7;</mo><mfrac><mrow><mi>c</mi><mo>-</mo><mi>i</mi></mrow><mrow><mi>c</mi><mo>+</mo><mi>i</mi></mrow></mfrac><mo>=</mo><mo>(</mo><mi>a</mi><mo>+</mo><mi>i</mi><mi>b</mi><mo>)</mo><mo>(</mo><mi>a</mi><mo>-</mo><mi>i</mi><mi>b</mi><mo>)</mo><mo>&#x21D2;</mo><msup><mrow><mi>a</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mrow><mi>b</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>1</mn></math>."]}, {"num": 8, "en": "The amplitude of <math><mi>sin</mi><mfrac><mrow><mi>&#x03C0;</mi></mrow><mrow><mn>5</mn></mrow></mfrac><mo>+</mo><mi>i</mi><mo>(</mo><mn>1</mn><mo>-</mo><mi>cos</mi><mfrac><mrow><mi>&#x03C0;</mi></mrow><mrow><mn>5</mn></mrow></mfrac><mo>)</mo></math> is:", "hi": "<math><mi>sin</mi><mfrac><mrow><mi>&#x03C0;</mi></mrow><mrow><mn>5</mn></mrow></mfrac><mo>+</mo><mi>i</mi><mo>(</mo><mn>1</mn><mo>-</mo><mi>cos</mi><mfrac><mrow><mi>&#x03C0;</mi></mrow><mrow><mn>5</mn></mrow></mfrac><mo>)</mo></math> का कोणांक होगा:", "opts": ["<math><mfrac><mrow><mi>&#x03C0;</mi></mrow><mrow><mn>5</mn></mrow></mfrac></math>", "<math><mfrac><mrow><mn>2</mn><mi>&#x03C0;</mi></mrow><mrow><mn>5</mn></mrow></mfrac></math>", "<math><mfrac><mrow><mi>&#x03C0;</mi></mrow><mrow><mn>10</mn></mrow></mfrac></math>", "<math><mfrac><mrow><mi>&#x03C0;</mi></mrow><mrow><mn>15</mn></mrow></mfrac></math>"], "ans": "c", "ans_text": "<math><mfrac><mrow><mi>&#x03C0;</mi></mrow><mrow><mn>10</mn></mrow></mfrac></math>", "sol_steps": ["<strong>Step 1 (अर्ध-कोण सूत्र / Half-Angle Formulas):</strong> <math><mi>sin</mi><mi>&#x03B8;</mi><mo>=</mo><mn>2</mn><mi>sin</mi><mfrac><mrow><mi>&#x03B8;</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mi>cos</mi><mfrac><mrow><mi>&#x03B8;</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math> तथा <math><mn>1</mn><mo>-</mo><mi>cos</mi><mi>&#x03B8;</mi><mo>=</mo><mn>2</mn><msup><mrow><mi>sin</mi></mrow><mrow><mn>2</mn></mrow></msup><mfrac><mrow><mi>&#x03B8;</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math> का उपयोग करें।", "<strong>Step 2:</strong> <math><mi>z</mi><mo>=</mo><mn>2</mn><mi>sin</mi><mfrac><mrow><mi>&#x03C0;</mi></mrow><mrow><mn>10</mn></mrow></mfrac><mi>cos</mi><mfrac><mrow><mi>&#x03C0;</mi></mrow><mrow><mn>10</mn></mrow></mfrac><mo>+</mo><mi>i</mi><mo>&#x00B7;</mo><mn>2</mn><msup><mrow><mi>sin</mi></mrow><mrow><mn>2</mn></mrow></msup><mfrac><mrow><mi>&#x03C0;</mi></mrow><mrow><mn>10</mn></mrow></mfrac><mo>=</mo><mn>2</mn><mi>sin</mi><mfrac><mrow><mi>&#x03C0;</mi></mrow><mrow><mn>10</mn></mrow></mfrac><mo>(</mo><mi>cos</mi><mfrac><mrow><mi>&#x03C0;</mi></mrow><mrow><mn>10</mn></mrow></mfrac><mo>+</mo><mi>i</mi><mi>sin</mi><mfrac><mrow><mi>&#x03C0;</mi></mrow><mrow><mn>10</mn></mrow></mfrac><mo>)</mo></math>.", "<strong>Step 3 (कोणांक / Amplitude):</strong> चूँकि वास्तविक व काल्पनिक दोनों भाग धनात्मक हैं (प्रथम चतुर्थांश), इसलिए कोणांक <math><mi>&#x03B8;</mi><mo>=</mo><msup><mrow><mi>tan</mi></mrow><mrow><mo>-</mo><mn>1</mn></mrow></msup><mo>(</mo><mi>tan</mi><mfrac><mrow><mi>&#x03C0;</mi></mrow><mrow><mn>10</mn></mrow></mfrac><mo>)</mo><mo>=</mo><mfrac><mrow><mi>&#x03C0;</mi></mrow><mrow><mn>10</mn></mrow></mfrac></math>."]}, {"num": 9, "en": "If <math><msup><mrow><mo>(</mo><mo>-</mo><mn>7</mn><mo>-</mo><mn>24</mn><mi>i</mi><mo>)</mo></mrow><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup><mo>=</mo><mi>x</mi><mo>-</mo><mi>i</mi><mi>y</mi></math>, then <math><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mrow><mi>y</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo></math>", "hi": "यदि <math><msup><mrow><mo>(</mo><mo>-</mo><mn>7</mn><mo>-</mo><mn>24</mn><mi>i</mi><mo>)</mo></mrow><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup><mo>=</mo><mi>x</mi><mo>-</mo><mi>i</mi><mi>y</mi></math>, तो <math><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mrow><mi>y</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo></math>", "opts": ["<math><mn>15</mn></math>", "<math><mn>25</mn></math>", "<math><mo>-</mo><mn>25</mn></math>", "None of these (इनमें से कोई नहीं)"], "ans": "b", "ans_text": "<math><mn>25</mn></math>", "sol_steps": ["<strong>Step 1:</strong> दिया गया है <math><msqrt><mrow><mo>-</mo><mn>7</mn><mo>-</mo><mn>24</mn><mi>i</mi></mrow></msqrt><mo>=</mo><mi>x</mi><mo>-</mo><mi>i</mi><mi>y</mi></math> ... (समीकरण 1)", "<strong>Step 2:</strong> दोनों पक्षों का संयुग्मी लेने पर: <math><msqrt><mrow><mo>-</mo><mn>7</mn><mo>+</mo><mn>24</mn><mi>i</mi></mrow></msqrt><mo>=</mo><mi>x</mi><mo>+</mo><mi>i</mi><mi>y</mi></math> ... (समीकरण 2)", "<strong>Step 3:</strong> समीकरण (1) व (2) का गुणा करने पर: <math><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mrow><mi>y</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><msqrt><mrow><mo>(</mo><mo>-</mo><mn>7</mn><mo>-</mo><mn>24</mn><mi>i</mi><mo>)</mo><mo>(</mo><mo>-</mo><mn>7</mn><mo>+</mo><mn>24</mn><mi>i</mi><mo>)</mo></mrow></msqrt><mo>=</mo><msqrt><mrow><mn>49</mn><mo>+</mo><mn>576</mn></mrow></msqrt><mo>=</mo><msqrt><mrow><mn>625</mn></mrow></msqrt><mo>=</mo><mn>25</mn></math>. (चूँकि <math><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mrow><mi>y</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>&#x2265;</mo><mn>0</mn></math>, अतः <math><mo>-</mo><mn>25</mn></math> को छोड़ देंगे।)"]}, {"num": 10, "en": "Which of the following is equal to <math><msqrt><mrow><mi>i</mi></mrow></msqrt><mo>&#x00B7;</mo><msqrt><mrow><mo>-</mo><mi>i</mi></mrow></msqrt></math>?", "hi": "<math><msqrt><mrow><mi>i</mi></mrow></msqrt><mo>&#x00B7;</mo><msqrt><mrow><mo>-</mo><mi>i</mi></mrow></msqrt></math> निम्नलिखित में से किसके बराबर है?", "opts": ["<math><mo>-</mo><mi>i</mi></math>", "<math><mo>&#x00B1;</mo><mn>1</mn></math>", "<math><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac></math>", "<math><mo>&#x00B1;</mo><msqrt><mrow><mn>2</mn></mrow></msqrt></math>"], "ans": "b", "ans_text": "<math><mo>&#x00B1;</mo><mn>1</mn></math>", "sol_steps": ["<strong>Step 1 (मानक मान / Standard Values):</strong> हम जानते हैं कि <math><msqrt><mrow><mi>i</mi></mrow></msqrt><mo>=</mo><mo>&#x00B1;</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mi>i</mi></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac></math> तथा <math><msqrt><mrow><mo>-</mo><mi>i</mi></mrow></msqrt><mo>=</mo><mo>&#x00B1;</mo><mfrac><mrow><mn>1</mn><mo>-</mo><mi>i</mi></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac></math> होता है।", "<strong>Step 2 (गुणा करने पर):</strong> <math><msqrt><mrow><mi>i</mi></mrow></msqrt><mo>&#x00B7;</mo><msqrt><mrow><mo>-</mo><mi>i</mi></mrow></msqrt><mo>=</mo><mo>&#x00B1;</mo><mo>(</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mi>i</mi></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mo>)</mo><mo>(</mo><mfrac><mrow><mn>1</mn><mo>-</mo><mi>i</mi></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mo>)</mo><mo>=</mo><mo>&#x00B1;</mo><mfrac><mrow><mn>1</mn><mo>-</mo><msup><mrow><mi>i</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mo>&#x00B1;</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mo>&#x00B1;</mo><mn>1</mn></math>."]}, {"num": 11, "en": "The multiplicative inverse of <math><mn>3</mn><mo>-</mo><mi>i</mi></math> is:", "hi": "<math><mn>3</mn><mo>-</mo><mi>i</mi></math> का गुणन प्रतिलोम है:", "opts": ["<math><mfrac><mrow><mn>3</mn><mo>+</mo><mi>i</mi></mrow><mrow><mn>10</mn></mrow></mfrac></math>", "<math><mfrac><mrow><mo>-</mo><mn>3</mn><mo>+</mo><mi>i</mi></mrow><mrow><mn>10</mn></mrow></mfrac></math>", "<math><mfrac><mrow><mn>3</mn><mo>-</mo><mi>i</mi></mrow><mrow><mn>10</mn></mrow></mfrac></math>", "<math><mfrac><mrow><mo>-</mo><mn>3</mn><mo>-</mo><mi>i</mi></mrow><mrow><mn>10</mn></mrow></mfrac></math>"], "ans": "a", "ans_text": "<math><mfrac><mrow><mn>3</mn><mo>+</mo><mi>i</mi></mrow><mrow><mn>10</mn></mrow></mfrac></math>", "sol_steps": ["<strong>Step 1 (सूत्र):</strong> किसी सम्मिश्र संख्या <math><mi>z</mi></math> का गुणन प्रतिलोम (Multiplicative Inverse) <math><msup><mrow><mi>z</mi></mrow><mrow><mo>-</mo><mn>1</mn></mrow></msup><mo>=</mo><mfrac><mrow><mover><mi>z</mi><mo>&#x00AF;</mo></mover></mrow><mrow><msup><mrow><mo>|</mo><mi>z</mi><mo>|</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></math> होता है।", "<strong>Step 2:</strong> यहाँ <math><mi>z</mi><mo>=</mo><mn>3</mn><mo>-</mo><mi>i</mi></math>, इसलिए <math><mover><mi>z</mi><mo>&#x00AF;</mo></mover><mo>=</mo><mn>3</mn><mo>+</mo><mi>i</mi></math> और <math><msup><mrow><mo>|</mo><mi>z</mi><mo>|</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><msup><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mrow><mo>(</mo><mo>-</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>9</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>10</math>.", "<strong>Step 3:</strong> अतः गुणन प्रतिलोम <math><mo>=</mo><mfrac><mrow><mn>3</mn><mo>+</mo><mi>i</mi></mrow><mrow><mn>10</mn></mrow></mfrac></math>."]}, {"num": 12, "en": "If <math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac><mo>+</mo><mi>x</mi><mo>=</mo><mn>2</mn><mi>cos</mi><mi>&#x03B8;</mi></math>, then <math><msup><mrow><mi>x</mi></mrow><mrow><mi>n</mi></mrow></msup><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mrow><mi>x</mi></mrow><mrow><mi>n</mi></mrow></msup></mrow></mfrac></math> is equal to:", "hi": "यदि <math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac><mo>+</mo><mi>x</mi><mo>=</mo><mn>2</mn><mi>cos</mi><mi>&#x03B8;</mi></math>, तब <math><msup><mrow><mi>x</mi></mrow><mrow><mi>n</mi></mrow></msup><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mrow><mi>x</mi></mrow><mrow><mi>n</mi></mrow></msup></mrow></mfrac></math> का मान होगा:", "opts": ["<math><mn>2</mn><mi>cos</mi><mi>n</mi><mi>&#x03B8;</mi></math>", "<math><mn>2</mn><mi>sin</mi><mi>n</mi><mi>&#x03B8;</mi></math>", "<math><mi>cos</mi><mi>n</mi><mi>&#x03B8;</mi></math>", "<math><mi>sin</mi><mi>n</mi><mi>&#x03B8;</mi></math>"], "ans": "a", "ans_text": "<math><mn>2</mn><mi>cos</mi><mi>n</mi><mi>&#x03B8;</mi></math>", "sol_steps": ["<strong>Step 1:</strong> <math><mi>x</mi><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>cos</mi><mi>&#x03B8;</mi><mo>&#x21D2;</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>-</mo><mn>2</mn><mi>x</mi><mi>cos</mi><mi>&#x03B8;</mi><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</math>. इसे द्विघात सूत्र से हल करने पर <math><mi>x</mi><mo>=</mo><mi>cos</mi><mi>&#x03B8;</mi><mo>&#x00B1;</mo><mi>i</mi><mi>sin</mi><mi>&#x03B8;</mi></math> प्राप्त होता है।", "<strong>Step 2 (डी-मॉयवर प्रमेय):</strong> <math><mi>x</mi><mo>=</mo><mi>cos</mi><mi>&#x03B8;</mi><mo>+</mo><mi>i</mi><mi>sin</mi><mi>&#x03B8;</mi></math> लेने पर, <math><msup><mrow><mi>x</mi></mrow><mrow><mi>n</mi></mrow></msup><mo>=</mo><mi>cos</mi><mi>n</mi><mi>&#x03B8;</mi><mo>+</mo><mi>i</mi><mi>sin</mi><mi>n</mi><mi>&#x03B8;</mi></math> तथा <math><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mrow><mi>x</mi></mrow><mrow><mi>n</mi></mrow></msup></mrow></mfrac><mo>=</mo><msup><mrow><mi>x</mi></mrow><mrow><mo>-</mo><mi>n</mi></mrow></msup><mo>=</mo><mi>cos</mi><mi>n</mi><mi>&#x03B8;</mi><mo>-</mo><mi>i</mi><mi>sin</mi><mi>n</mi><mi>&#x03B8;</mi></math>.", "<strong>Step 3 (जोड़ने पर):</strong> <math><msup><mrow><mi>x</mi></mrow><mrow><mi>n</mi></mrow></msup><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mrow><mi>x</mi></mrow><mrow><mi>n</mi></mrow></msup></mrow></mfrac><mo>=</mo><mo>(</mo><mi>cos</mi><mi>n</mi><mi>&#x03B8;</mi><mo>+</mo><mi>i</mi><mi>sin</mi><mi>n</mi><mi>&#x03B8;</mi><mo>)</mo><mo>+</mo><mo>(</mo><mi>cos</mi><mi>n</mi><mi>&#x03B8;</mi><mo>-</mo><mi>i</mi><mi>sin</mi><mi>n</mi><mi>&#x03B8;</mi><mo>)</mo><mo>=</mo><mn>2</mn><mi>cos</mi><mi>n</mi><mi>&#x03B8;</mi></math>."]}, {"num": 13, "en": "<math><msup><mrow><mo>(</mo><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>+</mo><mi>i</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow><mrow><mn>6</mn></mrow></msup><mo>+</mo><msup><mrow><mo>(</mo><mfrac><mrow><mi>i</mi><mo>-</mo><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow><mrow><mn>6</mn></mrow></msup></math> is equal to:", "hi": "<math><msup><mrow><mo>(</mo><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>+</mo><mi>i</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow><mrow><mn>6</mn></mrow></msup><mo>+</mo><msup><mrow><mo>(</mo><mfrac><mrow><mi>i</mi><mo>-</mo><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow><mrow><mn>6</mn></mrow></msup></math> का मान है:", "opts": ["<math><mo>-</mo><mn>2</mn></math>", "<math><mn>0</mn></math>", "<math><mn>2</mn></math>", "<math><mn>1</mn></math>"], "ans": "a", "ans_text": "<math><mo>-</mo><mn>2</mn></math>", "sol_steps": ["<strong>Step 1 (Speed Trick):</strong> हम जानते हैं कि <math><msup><mrow><mo>(</mo><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>+</mo><mi>i</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow><mrow><mn>3</mn></mrow></msup><mo>=</mo><mi>i</mi></math> तथा <math><msup><mrow><mo>(</mo><mfrac><mrow><mi>i</mi><mo>-</mo><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow><mrow><mn>3</mn></mrow></msup><mo>=</mo><mi>i</mi></math> होता है।", "<strong>Step 2:</strong> घात 6 को <math><msup><mrow><mo>(</mo><mo>&#x00B7;</mo><mo>)</mo></mrow><mn>3</mn></msup></math> का वर्ग लिखने पर:", "<math display=\"block\"><msup><mrow><mo>[</mo><msup><mrow><mo>(</mo><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>+</mo><mi>i</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow><mrow><mn>3</mn></mrow></msup><mo>]</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mrow><mo>[</mo><msup><mrow><mo>(</mo><mfrac><mrow><mi>i</mi><mo>-</mo><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow><mrow><mn>3</mn></mrow></msup><mo>]</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><msup><mrow><mi>i</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mrow><mi>i</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mo>-</mo><mn>1</mn><mo>-</mo><mn>1</mn><mo>=</mo><mo>-</mo><mn>2</mn></math>"]}, {"num": 14, "en": "The value of <math><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo>)</mo></mrow><mrow><mn>8</mn></mrow></msup><mo>+</mo><msup><mrow><mo>(</mo><mn>1</mn><mo>-</mo><mi>i</mi><mo>)</mo></mrow><mrow><mn>8</mn></mrow></msup></math> is:", "hi": "<math><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo>)</mo></mrow><mrow><mn>8</mn></mrow></msup><mo>+</mo><msup><mrow><mo>(</mo><mn>1</mn><mo>-</mo><mi>i</mi><mo>)</mo></mrow><mrow><mn>8</mn></mrow></msup></math> का मान है:", "opts": ["<math><mn>16</mn></math>", "<math><mo>-</mo><mn>16</mn></math>", "<math><mn>32</mn></math>", "<math><mo>-</mo><mn>32</mn></math>"], "ans": "c", "ans_text": "<math><mn>32</mn></math>", "sol_steps": ["<strong>Step 1:</strong> महत्वपूर्ण सर्वसमिकाएँ: <math><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>2</mn><mi>i</mi></math> तथा <math><msup><mrow><mo>(</mo><mn>1</mn><mo>-</mo><mi>i</mi><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mo>-</mo><mn>2</mn><mi>i</mi></math>.", "<strong>Step 2:</strong> <math><msup><mrow><mo>[</mo><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>]</mo></mrow><mrow><mn>4</mn></mrow></msup><mo>+</mo><msup><mrow><mo>[</mo><msup><mrow><mo>(</mo><mn>1</mn><mo>-</mo><mi>i</mi><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>]</mo></mrow><mrow><mn>4</mn></mrow></msup><mo>=</mo><msup><mrow><mo>(</mo><mn>2</mn><mi>i</mi><mo>)</mo></mrow><mrow><mn>4</mn></mrow></msup><mo>+</mo><msup><mrow><mo>(</mo><mo>-</mo><mn>2</mn><mi>i</mi><mo>)</mo></mrow><mrow><mn>4</mn></mrow></msup></math>.", "<strong>Step 3:</strong> चूँकि <math><msup><mrow><mi>i</mi></mrow><mrow><mn>4</mn></mrow></msup><mo>=</mo><mn>1</mn></math>, इसलिए <math><mn>16</mn><mo>(</mo><mn>1</mn><mo>)</mo><mo>+</mo><mn>16</mn><mo>(</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>16</mn><mo>+</mo><mn>16</mn><mo>=</mo><mn>32</math>."]}, {"num": 15, "en": "<math><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo>)</mo></mrow><mrow><mn>10</mn></mrow></msup></math>, where <math><msup><mrow><mi>i</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mo>-</mo><mn>1</mn></math>, is equal to:", "hi": "<math><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo>)</mo></mrow><mrow><mn>10</mn></mrow></msup></math>, जबकि <math><msup><mrow><mi>i</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mo>-</mo><mn>1</mn></math>, का मान है:", "opts": ["<math><mn>32</mn><mi>i</mi></math>", "<math><mn>64</mn><mo>+</mo><mi>i</mi></math>", "<math><mn>24</mn><mi>i</mi><mo>-</mo><mn>32</mn></math>", "None of these (इनमें से कोई नहीं)"], "ans": "a", "ans_text": "<math><mn>32</mn><mi>i</mi></math>", "sol_steps": ["<strong>Step 1:</strong> <math><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo>)</mo></mrow><mrow><mn>10</mn></mrow></msup><mo>=</mo><msup><mrow><mo>[</mo><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>]</mo></mrow><mrow><mn>5</mn></mrow></msup><mo>=</mo><msup><mrow><mo>(</mo><mn>2</mn><mi>i</mi><mo>)</mo></mrow><mrow><mn>5</mn></mrow></msup></math>.", "<strong>Step 2:</strong> <math><msup><mrow><mn>2</mn></mrow><mrow><mn>5</mn></mrow></msup><mo>&#x00B7;</mo><msup><mrow><mi>i</mi></mrow><mrow><mn>5</mn></mrow></msup><mo>=</mo><mn>32</mn><mo>&#x00B7;</mo><msup><mrow><mi>i</mi></mrow><mrow><mn>4</mn></mrow></msup><mo>&#x00B7;</mo><mi>i</mi><mo>=</mo><mn>32</mn><mo>(</mo><mn>1</mn><mo>)</mo><mi>i</mi><mo>=</mo><mn>32</mn><mi>i</mi></math>."]}, {"num": 16, "en": "The value of <math><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo>)</mo></mrow><mrow><mn>6</mn></mrow></msup><mo>+</mo><msup><mrow><mo>(</mo><mn>1</mn><mo>-</mo><mi>i</mi><mo>)</mo></mrow><mrow><mn>6</mn></mrow></msup></math> is:", "hi": "<math><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo>)</mo></mrow><mrow><mn>6</mn></mrow></msup><mo>+</mo><msup><mrow><mo>(</mo><mn>1</mn><mo>-</mo><mi>i</mi><mo>)</mo></mrow><mrow><mn>6</mn></mrow></msup></math> का मान होगा:", "opts": ["<math><mn>0</mn></math>", "<math><msup><mrow><mn>2</mn></mrow><mrow><mn>7</mn></mrow></msup></math>", "<math><msup><mrow><mn>2</mn></mrow><mrow><mn>6</mn></mrow></msup></math>", "None of these (इनमें से कोई नहीं)"], "ans": "a", "ans_text": "<math><mn>0</mn></math>", "sol_steps": ["<strong>Step 1:</strong> <math><msup><mrow><mo>[</mo><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>]</mo></mrow><mrow><mn>3</mn></mrow></msup><mo>+</mo><msup><mrow><mo>[</mo><msup><mrow><mo>(</mo><mn>1</mn><mo>-</mo><mi>i</mi><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>]</mo></mrow><mrow><mn>3</mn></mrow></msup><mo>=</mo><msup><mrow><mo>(</mo><mn>2</mn><mi>i</mi><mo>)</mo></mrow><mrow><mn>3</mn></mrow></msup><mo>+</mo><msup><mrow><mo>(</mo><mo>-</mo><mn>2</mn><mi>i</mi><mo>)</mo></mrow><mrow><mn>3</mn></mrow></msup></math>.", "<strong>Step 2:</strong> <math><mn>8</mn><msup><mrow><mi>i</mi></mrow><mrow><mn>3</mn></mrow></msup><mo>-</mo><mn>8</mn><msup><mrow><mi>i</mi></mrow><mrow><mn>3</mn></mrow></msup><mo>=</mo><mn>0</math>. (विपरीत चिह्न होने के कारण दोनों पद कट जाते हैं।)"]}, {"num": 17, "en": "If <math><msup><mrow><mi>i</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mo>-</mo><mn>1</mn></math>, then the sum <math><mi>i</mi><mo>+</mo><msup><mrow><mi>i</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mrow><mi>i</mi></mrow><mrow><mn>3</mn></mrow></msup><mo>+</mo><mo>&#x2026;</mo></math> to 1000 terms is equal to:", "hi": "यदि <math><msup><mrow><mi>i</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mo>-</mo><mn>1</mn></math>, तो <math><mi>i</mi><mo>+</mo><msup><mrow><mi>i</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mrow><mi>i</mi></mrow><mrow><mn>3</mn></mrow></msup><mo>+</mo><mo>&#x2026;</mo></math> के 1000 पदों तक का योगफल होगा:", "opts": ["<math><mn>1</mn></math>", "<math><mo>-</mo><mn>1</mn></math>", "<math><mi>i</mi></math>", "<math><mn>0</mn></math>"], "ans": "d", "ans_text": "<math><mn>0</mn></math>", "sol_steps": ["<strong>Step 1 (नियम / Rule):</strong> <math><mi>i</mi></math> की किन्हीं भी 4 क्रमागत घातों का योगफल सदैव शून्य होता है: <math><mi>i</mi><mo>+</mo><msup><mrow><mi>i</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mrow><mi>i</mi></mrow><mrow><mn>3</mn></mrow></msup><mo>+</mo><msup><mrow><mi>i</mi></mrow><mrow><mn>4</mn></mrow></msup><mo>=</mo><mi>i</mi><mo>-</mo><mn>1</mn><mo>-</mo><mi>i</mi><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</math>.", "<strong>Step 2:</strong> कुल पद = 1000. चूँकि 1000 को 4 से भाग देने पर शेषफल (Remainder) = 0 आता है (<math><mn>1000</mn><mo>=</mo><mn>4</mn><mo>&#x00D7;</mo><mn>250</mn></math>), इसलिए 4-4 के 250 पूर्ण समूह बनेंगे और सभी का योगफल <math><mn>0</mn></math> होगा।"]}, {"num": 18, "en": "If <math><mi>x</mi><mo>=</mo><mn>3</mn><mo>+</mo><mi>i</mi></math>, then <math><msup><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msup><mo>-</mo><mn>3</mn><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>-</mo><mn>8</mn><mi>x</mi><mo>+</mo><mn>15</mn><mo>=</mo></math>", "hi": "यदि <math><mi>x</mi><mo>=</mo><mn>3</mn><mo>+</mo><mi>i</mi></math> हो, तो <math><msup><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msup><mo>-</mo><mn>3</mn><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>-</mo><mn>8</mn><mi>x</mi><mo>+</mo><mn>15</mn><mo>=</mo></math>", "opts": ["<math><mn>6</mn></math>", "<math><mn>10</mn></math>", "<math><mo>-</mo><mn>18</mn></math>", "<math><mo>-</mo><mn>15</mn></math>"], "ans": "d", "ans_text": "<math><mo>-</mo><mn>15</mn></math>", "sol_steps": ["<strong>Step 1 (स्मार्ट विधि / Quadratic Elimination):</strong> <math><mi>x</mi><mo>=</mo><mn>3</mn><mo>+</mo><mi>i</mi><mo>&#x21D2;</mo><mi>x</mi><mo>-</mo><mn>3</mn><mo>=</mo><mi>i</mi></math>. दोनों पक्षों का वर्ग करने पर:", "<math display=\"block\"><msup><mrow><mo>(</mo><mi>x</mi><mo>-</mo><mn>3</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><msup><mrow><mi>i</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>&#x21D2;</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>-</mo><mn>6</mn><mi>x</mi><mo>+</mo><mn>9</mn><mo>=</mo><mo>-</mo><mn>1</mn><mo>&#x21D2;</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>-</mo><mn>6</mn><mi>x</mi><mo>+</mo><mn>10</mn><mo>=</mo><mn>0</mn></math>", "<strong>Step 2:</strong> दिए गए बहुपद को <math><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>-</mo><mn>6</mn><mi>x</mi><mo>+</mo><mn>10</mn></math> के रूप में व्यवस्थित करें:", "<math display=\"block\"><msup><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msup><mo>-</mo><mn>3</mn><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>-</mo><mn>8</mn><mi>x</mi><mo>+</mo><mn>15</mn><mo>=</mo><mi>x</mi><mo>(</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>-</mo><mn>6</mn><mi>x</mi><mo>+</mo><mn>10</mn><mo>)</mo><mo>+</mo><mn>3</mn><mo>(</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>-</mo><mn>6</mn><mi>x</mi><mo>+</mo><mn>10</mn><mo>)</mo><mo>-</mo><mn>15</mn></math>", "<strong>Step 3:</strong> मान रखने पर <math><mi>x</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>+</mo><mn>3</mn><mo>(</mo><mn>0</mn><mo>)</mo><mo>-</mo><mn>15</mn><mo>=</mo><mo>-</mo><mn>15</math>."]}, {"num": 19, "en": "<math><msup><mrow><mo>{</mo><mfrac><mrow><mn>2</mn><mi>i</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>i</mi></mrow></mfrac><mo>}</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo></math>", "hi": "<math><msup><mrow><mo>{</mo><mfrac><mrow><mn>2</mn><mi>i</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>i</mi></mrow></mfrac><mo>}</mo></mrow><mrow><mn>2</mn></mrow></msup></math> का मान है:", "opts": ["<math><mn>1</mn></math>", "<math><mn>2</mn><mi>i</mi></math>", "<math><mn>1</mn><mo>-</mo><mi>i</mi></math>", "<math><mn>1</mn><mo>-</mo><mn>2</mn><mi>i</mi></math>"], "ans": "b", "ans_text": "<math><mn>2</mn><mi>i</mi></math>", "sol_steps": ["<strong>Step 1:</strong> अंश और हर दोनों का वर्ग करने पर: <math><mfrac><mrow><msup><mrow><mo>(</mo><mn>2</mn><mi>i</mi><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>4</mn><msup><mrow><mi>i</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn><mi>i</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>-</mo><mn>4</mn></mrow><mrow><mn>2</mn><mi>i</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>-</mo><mn>2</mn></mrow><mrow><mi>i</mi></mrow></mfrac></math>.", "<strong>Step 2:</strong> चूँकि <math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>i</mi></mrow></mfrac><mo>=</mo><mo>-</mo><mi>i</mi></math>, इसलिए <math><mo>-</mo><mn>2</mn><mo>(</mo><mo>-</mo><mi>i</mi><mo>)</mo><mo>=</mo><mn>2</mn><mi>i</math>."]}, {"num": 20, "en": "The true statement is:", "hi": "सत्य कथन है:", "opts": ["<math><mn>1</mn><mo>-</mo><mi>i</mi><mo>&lt;</mo><mn>1</mn><mo>+</mo><mi>i</mi></math>", "<math><mn>2</mn><mi>i</mi><mo>+</mo><mn>1</mn><mo>&gt;</mo><mo>-</mo><mn>2</mn><mi>i</mi><mo>+</mo><mn>1</mn></math>", "<math><mn>2</mn><mi>i</mi><mo>&gt;</mo><mn>1</mn></math>", "None of these (इनमें से कोई नहीं)"], "ans": "d", "ans_text": "None of these (इनमें से कोई नहीं)", "sol_steps": ["<strong>Concept (महत्वपूर्ण नियम):</strong> सम्मिश्र संख्याओं (Complex Numbers) के बीच छोटा या बड़ा (<math><mo>&lt;</mo></math> या <math><mo>&gt;</mo></math>) की तुलना (Order Relation) परिभाषित नहीं होती है।", "<strong>निष्कर्ष:</strong> विकल्प (a), (b) और (c) तीनों में काल्पनिक संख्याओं की तुलना की गई है, जो गणितीय रूप से अमान्य है। अतः सही उत्तर <strong>(d) None of these (इनमें से कोई नहीं)</strong> है।"]}, {"num": 21, "en": "If <math><mfrac><mrow><msup><mrow><mo>(</mo><mi>p</mi><mo>+</mo><mi>i</mi><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn><mi>p</mi><mo>-</mo><mi>i</mi></mrow></mfrac><mo>=</mo><mi>&#x03BC;</mi><mo>+</mo><mi>i</mi><mi>&#x03BB;</mi></math>, then <math><msup><mrow><mi>&#x03BC;</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mrow><mi>&#x03BB;</mi></mrow><mrow><mn>2</mn></mrow></msup></math> is equal to:", "hi": "यदि <math><mfrac><mrow><msup><mrow><mo>(</mo><mi>p</mi><mo>+</mo><mi>i</mi><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn><mi>p</mi><mo>-</mo><mi>i</mi></mrow></mfrac><mo>=</mo><mi>&#x03BC;</mi><mo>+</mo><mi>i</mi><mi>&#x03BB;</mi></math>, तो <math><msup><mrow><mi>&#x03BC;</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mrow><mi>&#x03BB;</mi></mrow><mrow><mn>2</mn></mrow></msup></math> का मान है:", "opts": ["<math><mfrac><mrow><msup><mrow><mo>(</mo><msup><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>4</mn><msup><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>-</mo><mn>1</mn></mrow></mfrac></math>", "<math><mfrac><mrow><msup><mrow><mo>(</mo><msup><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>-</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>4</mn><msup><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>-</mo><mn>1</mn></mrow></mfrac></math>", "<math><mfrac><mrow><msup><mrow><mo>(</mo><msup><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>-</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>4</mn><msup><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>1</mn></mrow></mfrac></math>", "<math><mfrac><mrow><msup><mrow><mo>(</mo><msup><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>4</mn><msup><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>1</mn></mrow></mfrac></math>"], "ans": "d", "ans_text": "<math><mfrac><mrow><msup><mrow><mo>(</mo><msup><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>4</mn><msup><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>1</mn></mrow></mfrac></math>", "sol_steps": ["<strong>Step 1 (संयुग्मी / मापांक विधि):</strong> दिया गया है: <math><mfrac><mrow><msup><mrow><mo>(</mo><mi>p</mi><mo>+</mo><mi>i</mi><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn><mi>p</mi><mo>-</mo><mi>i</mi></mrow></mfrac><mo>=</mo><mi>&#x03BC;</mi><mo>+</mo><mi>i</mi><mi>&#x03BB;</mi></math> ... (समीकरण 1)", "<strong>Step 2:</strong> दोनों पक्षों का संयुग्मी लेने पर: <math><mfrac><mrow><msup><mrow><mo>(</mo><mi>p</mi><mo>-</mo><mi>i</mi><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn><mi>p</mi><mo>+</mo><mi>i</mi></mrow></mfrac><mo>=</mo><mi>&#x03BC;</mi><mo>-</mo><mi>i</mi><mi>&#x03BB;</mi></math> ... (समीकरण 2)", "<strong>Step 3 (गुणा करने पर):</strong>", "<math display=\"block\"><msup><mrow><mi>&#x03BC;</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mrow><mi>&#x03BB;</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mfrac><mrow><msup><mrow><mo>[</mo><mo>(</mo><mi>p</mi><mo>+</mo><mi>i</mi><mo>)</mo><mo>(</mo><mi>p</mi><mo>-</mo><mi>i</mi><mo>)</mo><mo>]</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mo>(</mo><mn>2</mn><mi>p</mi><mo>-</mo><mi>i</mi><mo>)</mo><mo>(</mo><mn>2</mn><mi>p</mi><mo>+</mo><mi>i</mi><mo>)</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><msup><mrow><mo>(</mo><msup><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>4</mn><msup><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>1</mn></mrow></mfrac></math>"]}];
+    const OPT_KEYS = ["a", "b", "c", "d"];
+    const SEC_PER_QUESTION = 80; // 1 minute 20 seconds per question
+
+    let state = {
+      mode: "exam", // "exam" | "practice"
+      questions: ALL_QUESTIONS,
+      currentIdx: 0,
+      answers: {},       // q.num -> "a"|"b"|"c"|"d"
+      checked: {},       // q.num -> true (for practice mode)
+      reviewMarks: {},   // q.num -> true
+      visited: {},       // q.num -> true
+      timeLeftSec: ALL_QUESTIONS.length * SEC_PER_QUESTION,
+      totalAllocatedSec: ALL_QUESTIONS.length * SEC_PER_QUESTION,
+      practiceQSec: 0,
+      timerHandle: null,
+      studentName: "Student",
+      langMode: "both",    // "both" | "en" | "hi"
+      reviewFilter: "all",
+      startedAt: null
+    };
+
+    function el(id) {
+      return document.getElementById(id);
+    }
+
+    function showToast(msg) {
+      const box = el("toast-box");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(box._t);
+      box._t = setTimeout(() => box.classList.add("hidden"), 2800);
+    }
+
+    function formatMMSS(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const mm = String(Math.floor(s / 60)).padStart(2, "0");
+      const ss = String(s % 60).padStart(2, "0");
+      return mm + ":" + ss;
+    }
+
+    function setLanguage(mode) {
+      state.langMode = mode;
+      document.body.classList.remove("lang-en-only", "lang-hi-only");
+      if (mode === "en") document.body.classList.add("lang-en-only");
+      if (mode === "hi") document.body.classList.add("lang-hi-only");
+      ["both", "en", "hi"].forEach((k) => {
+        const btn = el("lang-" + k);
+        if (!btn) return;
+        if (k === mode) {
+          btn.className = "lang-btn px-2.5 py-1 rounded-md bg-white text-blue-900";
+        } else {
+          btn.className = "lang-btn px-2.5 py-1 rounded-md text-blue-100 hover:text-white";
+        }
+      });
+    }
+
+    function stopTimer() {
+      if (state.timerHandle) {
+        clearInterval(state.timerHandle);
+        state.timerHandle = null;
+      }
+    }
+
+    function startSession(mode, subsetQuestions) {
+      stopTimer();
+      const nameInput = el("student-name").value.trim();
+      state.studentName = nameInput || "Student";
+      try {
+        localStorage.setItem("tda_complex_student_name", state.studentName);
+      } catch (e) {}
+
+      state.mode = mode;
+      state.questions = subsetQuestions && subsetQuestions.length ? subsetQuestions : ALL_QUESTIONS;
+      state.currentIdx = 0;
+      state.answers = {};
+      state.checked = {};
+      state.reviewMarks = {};
+      state.visited = {};
+      state.totalAllocatedSec = state.questions.length * SEC_PER_QUESTION;
+      state.timeLeftSec = state.totalAllocatedSec;
+      state.practiceQSec = 0;
+      state.startedAt = Date.now();
+
+      el("screen-start").classList.add("hidden");
+      el("screen-result").classList.add("hidden");
+      el("screen-quiz").classList.remove("hidden");
+      el("home-btn").classList.remove("hidden");
+      el("header-timer-wrap").classList.remove("hidden");
+      el("header-timer-wrap").classList.add("flex");
+
+      if (mode === "exam") {
+        el("mode-pill").textContent = "Exam Mode (टेस्ट मोड)";
+        el("mode-pill").className = "text-xs font-bold px-2.5 py-1 rounded-full bg-blue-100 text-blue-900";
+        el("practice-pace-badge").classList.add("hidden");
+        el("review-btn").classList.remove("hidden");
+        el("show-sol-btn").classList.add("hidden");
+        el("submit-top-btn").textContent = "Submit Test";
+      } else {
+        el("mode-pill").textContent = "Practice Mode (प्रैक्टिस मोड)";
+        el("mode-pill").className = "text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900";
+        el("practice-pace-badge").classList.remove("hidden");
+        el("review-btn").classList.add("hidden");
+        el("show-sol-btn").classList.remove("hidden");
+        el("submit-top-btn").textContent = "Finish Practice";
+      }
+
+      updateTimerUI();
+      state.timerHandle = setInterval(() => {
+        if (state.mode === "exam") {
+          state.timeLeftSec -= 1;
+          updateTimerUI();
+          if (state.timeLeftSec <= 0) {
+            stopTimer();
+            showToast("Time is up! Submitting your test...");
+            finishTest();
+          }
+        } else {
+          state.practiceQSec += 1;
+          updateTimerUI();
+        }
+      }, 1000);
+
+      renderQuestion();
+    }
+
+    function updateTimerUI() {
+      const timerWrap = el("header-timer-wrap");
+      const timerTxt = el("header-timer");
+      if (state.mode === "exam") {
+        timerTxt.textContent = formatMMSS(state.timeLeftSec);
+        if (state.timeLeftSec <= 120) {
+          timerWrap.className = "flex items-center gap-1.5 bg-red-600 text-white px-3 py-1.5 rounded-lg font-mono font-bold text-sm shadow-sm";
+        } else if (state.timeLeftSec <= 300) {
+          timerWrap.className = "flex items-center gap-1.5 bg-amber-400 text-slate-950 px-3 py-1.5 rounded-lg font-mono font-bold text-sm shadow-sm";
+        } else {
+          timerWrap.className = "flex items-center gap-1.5 bg-white text-blue-900 px-3 py-1.5 rounded-lg font-mono font-bold text-sm shadow-sm";
+        }
+      } else {
+        const elapsed = Math.floor((Date.now() - state.startedAt) / 1000);
+        timerTxt.textContent = formatMMSS(elapsed);
+        timerWrap.className = "flex items-center gap-1.5 bg-emerald-100 text-emerald-900 px-3 py-1.5 rounded-lg font-mono font-bold text-sm shadow-sm";
+        const pace = el("practice-pace-badge");
+        pace.textContent = "Q Pace: " + formatMMSS(state.practiceQSec) + " / 01:20";
+        if (state.practiceQSec > SEC_PER_QUESTION) {
+          pace.className = "text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900";
+        } else {
+          pace.className = "text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700";
+        }
+      }
+    }
+
+    function renderQuestion() {
+      const q = state.questions[state.currentIdx];
+      state.visited[q.num] = true;
+
+      el("q-progress-text").textContent = "Question " + (state.currentIdx + 1) + " of " + state.questions.length;
+      el("q-badge").textContent = "Q." + q.num;
+      el("q-en-box").innerHTML = q.en;
+      el("q-hi-box").innerHTML = q.hi;
+
+      const selected = state.answers[q.num];
+      const isChecked = state.mode === "practice" && !!state.checked[q.num];
+      const optsWrap = el("options-container");
+      optsWrap.innerHTML = "";
+
+      q.opts.forEach((optHtml, idx) => {
+        const key = OPT_KEYS[idx];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        let cls = "opt-card w-full text-left rounded-xl border-2 border-slate-200 bg-white p-3.5 flex items-center gap-3";
+        if (isChecked) {
+          if (key === q.ans) {
+            cls += " opt-correct";
+          } else if (selected === key && key !== q.ans) {
+            cls += " opt-wrong";
+          }
+        } else if (selected === key) {
+          cls += " opt-selected";
+        }
+        btn.className = cls;
+        btn.innerHTML =
+          '<span class="w-7 h-7 rounded-full border border-blue-300 bg-blue-50 text-blue-900 font-bold text-xs flex items-center justify-center shrink-0 uppercase">' +
+          key +
+          '</span><span class="text-sm sm:text-base font-medium text-slate-900">' +
+          optHtml +
+          "</span>";
+        btn.addEventListener("click", () => selectOption(key));
+        optsWrap.appendChild(btn);
+      });
+
+      // Practice mode explanation box
+      const expBox = el("practice-exp-box");
+      if (isChecked) {
+        expBox.classList.remove("hidden");
+        const verdict = el("practice-verdict");
+        if (!selected) {
+          verdict.className = "text-sm font-extrabold mb-2 text-blue-900";
+          verdict.innerHTML = "Solution Revealed &bull; Correct Answer: (" + q.ans + ") " + q.ans_text;
+        } else if (selected === q.ans) {
+          verdict.className = "text-sm font-extrabold mb-2 text-emerald-800";
+          verdict.innerHTML = "&#10004; Correct! (सही उत्तर!) — (" + q.ans + ") " + q.ans_text;
+        } else {
+          verdict.className = "text-sm font-extrabold mb-2 text-red-700";
+          verdict.innerHTML = "&#10008; Incorrect (गलत उत्तर). Your choice: (" + selected + ") &bull; Correct Answer: (" + q.ans + ") " + q.ans_text;
+        }
+        el("practice-exp-steps").innerHTML = q.sol_steps.map((s) => "<div>" + s + "</div>").join("");
+      } else {
+        expBox.classList.add("hidden");
+      }
+
+      // Nav button states
+      el("prev-btn").disabled = state.currentIdx === 0;
+      el("next-btn").textContent = state.currentIdx === state.questions.length - 1 ? "Finish & Submit" : (state.mode === "exam" ? "Save & Next →" : "Next Question →");
+      el("review-btn").textContent = state.reviewMarks[q.num] ? "Unmark Review" : "Mark for Review";
+      el("toggle-palette-btn").textContent = "Palette (" + state.questions.length + ")";
+
+      renderPalette();
+    }
+
+    function selectOption(key) {
+      const q = state.questions[state.currentIdx];
+      state.answers[q.num] = key;
+      if (state.mode === "practice") {
+        state.checked[q.num] = true;
+      }
+      renderQuestion();
+    }
+
+    function renderPalette() {
+      const grid = el("palette-grid");
+      grid.innerHTML = "";
+      let cAns = 0, cRev = 0, cSkip = 0, cUnvis = 0;
+
+      state.questions.forEach((q, idx) => {
+        const answered = !!state.answers[q.num];
+        const marked = !!state.reviewMarks[q.num];
+        const vis = !!state.visited[q.num];
+
+        let bg = "bg-slate-100 text-slate-700 border-slate-200";
+        if (marked) {
+          bg = "bg-purple-600 text-white border-purple-700";
+          cRev++;
+        } else if (answered) {
+          if (state.mode === "practice" && state.checked[q.num] && state.answers[q.num] !== q.ans) {
+            bg = "bg-red-600 text-white border-red-700";
+          } else {
+            bg = "bg-emerald-600 text-white border-emerald-700";
+          }
+          cAns++;
+        } else if (vis) {
+          bg = "bg-amber-400 text-slate-950 border-amber-500";
+          cSkip++;
+        } else {
+          cUnvis++;
+        }
+
+        const ring = idx === state.currentIdx ? " ring-2 ring-offset-1 ring-blue-700" : "";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "h-9 rounded-lg border font-bold text-xs transition " + bg + ring;
+        btn.textContent = q.num;
+        btn.addEventListener("click", () => {
+          state.currentIdx = idx;
+          state.practiceQSec = 0;
+          renderQuestion();
+        });
+        grid.appendChild(btn);
+      });
+
+      el("cnt-ans").textContent = cAns;
+      el("cnt-rev").textContent = cRev;
+      el("cnt-skip").textContent = cSkip;
+      el("cnt-unvis").textContent = cUnvis;
+    }
+
+    function openSubmitModal() {
+      const total = state.questions.length;
+      let answered = 0, marked = 0;
+      state.questions.forEach((q) => {
+        if (state.answers[q.num]) answered++;
+        if (state.reviewMarks[q.num]) marked++;
+      });
+      const unanswered = total - answered;
+      el("modal-summary").innerHTML =
+        "Answered: <strong>" + answered + "</strong> / " + total +
+        " &bull; Unanswered: <strong>" + unanswered + "</strong>" +
+        (state.mode === "exam" ? " &bull; Marked for Review: <strong>" + marked + "</strong>" : "") +
+        "<br><br>Are you ready to view your detailed Answer Sheet and PDF download option?";
+      el("submit-modal").classList.remove("hidden");
+    }
+
+    function computeResults() {
+      let correct = 0, wrong = 0, unattempted = 0;
+      const wrongOrUnsolved = [];
+      state.questions.forEach((q) => {
+        const ans = state.answers[q.num];
+        if (!ans) {
+          unattempted++;
+          wrongOrUnsolved.push(q);
+        } else if (ans === q.ans) {
+          correct++;
+        } else {
+          wrong++;
+          wrongOrUnsolved.push(q);
+        }
+      });
+      const attempted = correct + wrong;
+      const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+      const pct = Math.round((correct / state.questions.length) * 100);
+      const timeTakenSec = state.mode === "exam"
+        ? (state.totalAllocatedSec - Math.max(0, state.timeLeftSec))
+        : Math.floor((Date.now() - state.startedAt) / 1000);
+      return { correct, wrong, unattempted, attempted, accuracy, pct, timeTakenSec, wrongOrUnsolved };
+    }
+
+    function finishTest() {
+      stopTimer();
+      el("submit-modal").classList.add("hidden");
+      el("screen-quiz").classList.add("hidden");
+      el("header-timer-wrap").classList.add("hidden");
+      el("screen-result").classList.remove("hidden");
+
+      const res = computeResults();
+      el("res-title").textContent = state.studentName + " — Complex Numbers Score Report";
+      el("res-meta").textContent =
+        (state.mode === "exam" ? "Timed Exam Mode" : "Practice Mode") +
+        " • Score: " + res.pct + "% • Time Taken: " + formatMMSS(res.timeTakenSec) +
+        " • Date: " + new Date().toLocaleDateString("en-IN");
+
+      el("stat-score").textContent = res.correct + " / " + state.questions.length;
+      el("stat-correct").textContent = res.correct;
+      el("stat-wrong").textContent = res.wrong;
+      el("stat-unattempted").textContent = res.unattempted;
+      el("stat-accuracy").textContent = res.accuracy + "%";
+
+      const pWrongBtn = el("practice-wrong-btn");
+      if (res.wrongOrUnsolved.length > 0) {
+        pWrongBtn.classList.remove("hidden");
+        pWrongBtn.textContent = "Practice Wrong & Unsolved (" + res.wrongOrUnsolved.length + ")";
+      } else {
+        pWrongBtn.classList.add("hidden");
+      }
+
+      state.reviewFilter = "all";
+      updateFilterButtons();
+      renderReviewList();
+      buildPrintableSheet(res);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateFilterButtons() {
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        const f = btn.getAttribute("data-filter");
+        if (f === state.reviewFilter) {
+          btn.className = "filter-btn px-3 py-1.5 rounded-lg bg-blue-900 text-white";
+        } else {
+          btn.className = "filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200";
+        }
+      });
+    }
+
+    function renderReviewList() {
+      const wrap = el("review-list");
+      wrap.innerHTML = "";
+      let shownCount = 0;
+
+      state.questions.forEach((q) => {
+        const userAns = state.answers[q.num];
+        const status = !userAns ? "unattempted" : (userAns === q.ans ? "correct" : "wrong");
+        if (state.reviewFilter !== "all" && state.reviewFilter !== status) return;
+        shownCount++;
+
+        let statusBadge = "";
+        let borderCls = "border-blue-200";
+        if (status === "correct") {
+          statusBadge = '<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Correct (सही)</span>';
+          borderCls = "border-emerald-200";
+        } else if (status === "wrong") {
+          statusBadge = '<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-red-100 text-red-800">Wrong (गलत)</span>';
+          borderCls = "border-red-200";
+        } else {
+          statusBadge = '<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Unsolved (छूटा हुआ)</span>';
+          borderCls = "border-amber-200";
+        }
+
+        const userText = userAns
+          ? "(" + userAns + ") " + q.opts[OPT_KEYS.indexOf(userAns)]
+          : "Not Attempted (हल नहीं किया)";
+
+        const card = document.createElement("div");
+        card.className = "rounded-xl border-2 " + borderCls + " p-4 bg-white";
+        card.innerHTML =
+          '<div class="flex items-center justify-between gap-2 flex-wrap mb-2">' +
+            '<span class="bg-blue-900 text-white font-bold text-xs px-2.5 py-1 rounded-md">Q.' + q.num + "</span>" +
+            statusBadge +
+          "</div>" +
+          '<div class="q-en-text text-sm sm:text-base font-semibold text-slate-900 mb-1">' + q.en + "</div>" +
+          '<div class="q-hi-text text-sm text-blue-900 mb-3">' + q.hi + "</div>" +
+          '<div class="grid sm:grid-cols-2 gap-2 text-xs sm:text-sm mb-3">' +
+            '<div class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2"><strong>Your Answer:</strong> ' + userText + "</div>" +
+            '<div class="bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2 text-emerald-900"><strong>Correct Answer:</strong> (' + q.ans + ") " + q.ans_text + "</div>" +
+          "</div>" +
+          '<div class="bg-blue-50/70 border-l-4 border-blue-700 rounded-r-lg p-3 text-xs sm:text-sm text-slate-800 space-y-1.5">' +
+            '<div class="font-bold text-blue-950">Detailed Explanation (विस्तृत व्याख्या):</div>' +
+            q.sol_steps.map((s) => "<div>" + s + "</div>").join("") +
+          "</div>";
+        wrap.appendChild(card);
+      });
+
+      if (shownCount === 0) {
+        wrap.innerHTML = '<div class="text-center py-8 text-sm text-slate-500 font-medium">No questions match this filter.</div>';
+      }
+    }
+
+    function buildPrintableSheet(res) {
+      const dateStr = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+      let akRows = "";
+      const cols = 3;
+      const rows = Math.ceil(state.questions.length / cols);
+      for (let r = 0; r < rows; r++) {
+        let tds = "";
+        for (let c = 0; c < cols; c++) {
+          const idx = c * rows + r;
+          if (idx < state.questions.length) {
+            const q = state.questions[idx];
+            const u = state.answers[q.num] ? "(" + state.answers[q.num] + ")" : "—";
+            tds += "<td><strong>Q." + q.num + "</strong></td><td>(" + q.ans + ")</td><td>" + u + "</td>";
+          } else {
+            tds += "<td></td><td></td><td></td>";
+          }
+        }
+        akRows += "<tr>" + tds + "</tr>";
+      }
+
+      const cards = state.questions.map((q) => {
+        const u = state.answers[q.num];
+        const status = !u ? "Unsolved" : (u === q.ans ? "Correct" : "Wrong");
+        const uLabel = u ? "(" + u + ") " + q.opts[OPT_KEYS.indexOf(u)] : "Not Attempted";
+        return (
+          '<div class="print-card">' +
+            '<div style="display:flex;justify-content:space-between;margin-bottom:4px;">' +
+              '<strong>Q.' + q.num + ' &nbsp;|&nbsp; Correct Answer: (' + q.ans + ') ' + q.ans_text + '</strong>' +
+              '<span>Status: <strong>' + status + '</strong> &nbsp;(Your Ans: ' + uLabel + ')</span>' +
+            '</div>' +
+            '<div style="margin-bottom:4px;">' + q.en + '<br><span style="color:#1e3a8a;">' + q.hi + '</span></div>' +
+            '<div style="font-size:10pt;line-height:1.5;">' +
+              q.sol_steps.map((s) => '<div style="margin-top:3px;">' + s + '</div>').join("") +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+
+      el("print-sheet").innerHTML =
+        '<div class="print-banner">' +
+          '<div style="font-size:9.5pt;opacity:0.9;">TRISHAKTI DEFENCE ACADEMY, BHIM (RAJASTHAN) &bull; MATHEMATICS ANSWER SHEET</div>' +
+          '<h1 style="margin:4px 0;font-size:18pt;">Complex Numbers (सम्मिश्र संख्याएँ) — Detailed Answer Sheet</h1>' +
+          '<div style="font-size:10pt;margin-top:6px;">' +
+            'Student: <strong>' + state.studentName + '</strong> &nbsp;|&nbsp; ' +
+            'Score: <strong>' + res.correct + '/' + state.questions.length + ' (' + res.pct + '%)</strong> &nbsp;|&nbsp; ' +
+            'Time: <strong>' + formatMMSS(res.timeTakenSec) + '</strong> &nbsp;|&nbsp; Date: <strong>' + dateStr + '</strong>' +
+          '</div>' +
+        '</div>' +
+        '<h2 style="color:#1e3a8a;font-size:13pt;margin:10px 0 6px;">Quick Answer Key (त्वरित उत्तर कुंजी)</h2>' +
+        '<table class="print-ak"><thead><tr>' +
+          '<th>Q.</th><th>Ans</th><th>Yours</th>' +
+          '<th>Q.</th><th>Ans</th><th>Yours</th>' +
+          '<th>Q.</th><th>Ans</th><th>Yours</th>' +
+        '</tr></thead><tbody>' + akRows + '</tbody></table>' +
+        '<h2 style="color:#1e3a8a;font-size:13pt;margin:12px 0 8px;">Detailed Step-by-Step Explanations (विस्तृत व्याख्या)</h2>' +
+        cards +
+        '<div class="print-advice">' +
+          '<div style="font-weight:800;color:#1e3a8a;font-size:11.5pt;margin-bottom:4px;">विद्यार्थियों के लिए महत्वपूर्ण सलाह (Important Advice for Students)</div>' +
+          '<div style="font-size:10.5pt;line-height:1.55;">' +
+            '<strong>हिंदी:</strong> जो प्रश्न आपसे इस टेस्ट में हल नहीं हुए या गलत हो गए, उन्हें अपनी कॉपी (Notebook) में ज़रूर लिख लें और ऊपर दिए गए विस्तृत समाधान को समझकर उनका बार-बार अभ्यास करें।<br>' +
+            '<strong>English:</strong> Please write down all unsolved or incorrect questions in your notebook along with their detailed solutions and revise them regularly.' +
+          '</div>' +
+        '</div>';
+    }
+
+    function downloadOfflineAnswerSheet() {
+      const content =
+        '<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><title>Complex Numbers Answer Sheet — ' +
+        state.studentName +
+        '</title><style>body{font-family:Inter,Noto Sans,Noto Sans Devanagari,sans-serif;max-width:850px;margin:24px auto;padding:0 20px;color:#111827;line-height:1.55;}' +
+        '.print-banner{background:#1e3a8a;color:#fff;padding:16px 20px;border-radius:8px;margin-bottom:16px;}' +
+        '.print-card{border:1px solid #bfdbfe;border-left:4px solid #1e3a8a;border-radius:6px;padding:12px 15px;margin-bottom:12px;}' +
+        '.print-advice{background:#eff6ff;border:2px solid #1e3a8a;border-radius:8px;padding:14px 18px;margin-top:18px;}' +
+        'table.print-ak{width:100%;border-collapse:collapse;margin:10px 0 18px;}table.print-ak th,table.print-ak td{border:1px solid #bfdbfe;padding:6px 8px;text-align:center;}table.print-ak th{background:#1e3a8a;color:#fff;}' +
+        '</style></head><body>' +
+        el("print-sheet").innerHTML +
+        '<p style="text-align:center;margin-top:20px;"><button onclick="window.print()" style="padding:10px 18px;background:#1e3a8a;color:#fff;border:none;border-radius:6px;font-weight:bold;cursor:pointer;">Print / Save as PDF</button></p>' +
+        '</body></html>';
+      const blob = new Blob([content], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Complex_Numbers_Answer_Sheet_" + state.studentName.replace(/[^a-zA-Z0-9_-]/g, "_") + ".html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Offline Answer Sheet downloaded!");
+    }
+
+    // Wire all controls
+    el("lang-both").addEventListener("click", () => setLanguage("both"));
+    el("lang-en").addEventListener("click", () => setLanguage("en"));
+    el("lang-hi").addEventListener("click", () => setLanguage("hi"));
+
+    el("start-exam-btn").addEventListener("click", () => startSession("exam", ALL_QUESTIONS));
+    el("start-practice-btn").addEventListener("click", () => startSession("practice", ALL_QUESTIONS));
+    el("home-btn").addEventListener("click", () => {
+      stopTimer();
+      el("screen-quiz").classList.add("hidden");
+      el("screen-result").classList.add("hidden");
+      el("header-timer-wrap").classList.add("hidden");
+      el("home-btn").classList.add("hidden");
+      el("screen-start").classList.remove("hidden");
+    });
+
+    el("prev-btn").addEventListener("click", () => {
+      if (state.currentIdx > 0) {
+        state.currentIdx -= 1;
+        state.practiceQSec = 0;
+        renderQuestion();
+      }
+    });
+
+    el("next-btn").addEventListener("click", () => {
+      if (state.currentIdx < state.questions.length - 1) {
+        state.currentIdx += 1;
+        state.practiceQSec = 0;
+        renderQuestion();
+      } else {
+        openSubmitModal();
+      }
+    });
+
+    el("clear-btn").addEventListener("click", () => {
+      const q = state.questions[state.currentIdx];
+      delete state.answers[q.num];
+      delete state.checked[q.num];
+      renderQuestion();
+    });
+
+    el("review-btn").addEventListener("click", () => {
+      const q = state.questions[state.currentIdx];
+      state.reviewMarks[q.num] = !state.reviewMarks[q.num];
+      renderQuestion();
+    });
+
+    el("show-sol-btn").addEventListener("click", () => {
+      const q = state.questions[state.currentIdx];
+      state.checked[q.num] = true;
+      renderQuestion();
+    });
+
+    el("submit-top-btn").addEventListener("click", openSubmitModal);
+    el("modal-cancel-btn").addEventListener("click", () => el("submit-modal").classList.add("hidden"));
+    el("modal-confirm-btn").addEventListener("click", finishTest);
+
+    el("toggle-palette-btn").addEventListener("click", () => {
+      el("palette-panel").classList.toggle("hidden");
+    });
+    el("close-palette-btn").addEventListener("click", () => {
+      el("palette-panel").classList.add("hidden");
+    });
+
+    el("print-pdf-btn").addEventListener("click", () => {
+      showToast("Opening Print / Save as PDF dialog...");
+      setTimeout(() => window.print(), 200);
+    });
+    el("download-html-btn").addEventListener("click", downloadOfflineAnswerSheet);
+
+    el("retake-exam-btn").addEventListener("click", () => startSession("exam", ALL_QUESTIONS));
+    el("switch-practice-btn").addEventListener("click", () => startSession("practice", ALL_QUESTIONS));
+    el("practice-wrong-btn").addEventListener("click", () => {
+      const res = computeResults();
+      if (res.wrongOrUnsolved.length > 0) {
+        startSession("practice", res.wrongOrUnsolved);
+      }
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.reviewFilter = btn.getAttribute("data-filter");
+        updateFilterButtons();
+        renderReviewList();
+      });
+    });
+
+    // Restore saved student name if available
+    try {
+      const saved = localStorage.getItem("tda_complex_student_name");
+      if (saved && saved !== "Student") {
+        el("student-name").value = saved;
+      }
+    } catch (e) {}
+  </script>
+</body>
+</html>
